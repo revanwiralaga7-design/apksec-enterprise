@@ -1,0 +1,42 @@
+{
+  "name": "apksec-enterprise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise Android APK Security Audit Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:generate": "cd apps/backend && npx prisma generate",
+    "db:migrate": "cd apps/backend && npx prisma migrate dev",
+    "db:seed": "cd apps/backend && ts-node prisma/seed.ts",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "eslint": "^9.15.0",
+    "husky": "^9.1.6",
+    "prettier": "^3.3.3",
+    "turbo": "^2.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@nestjs/bullmq": "^11.0.4",
+    "@nestjs/swagger": "^11.4.6",
+    "adm-zip": "^0.6.0",
+    "bullmq": "^5.81.2",
+    "minio": "^8.0.7",
+    "puppeteer": "^24.43.1",
+    "swagger-ui-express": "^5.0.1",
+    "xml2js": "^0.6.2"
+  }
+}
